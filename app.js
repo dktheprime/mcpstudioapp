@@ -490,48 +490,69 @@
     $('setResetRow').onclick = () => { state = initialState(); renderAll(); showToast('Demo data reset'); };
   }
 
+  let widgetSizeMode = 'square';
+
   function renderWidget() {
-    const tot = totalCount(), lim = totalLimit(), pct = Math.min(100, Math.round((tot / lim) * 100));
-    const igHit = state.igCount >= state.igLimit, ytHit = state.ytCount >= state.ytLimit;
-    const isLimit = igHit && ytHit;
-    const isWarn = !isLimit && (igHit || ytHit || pct >= 70);
+    const cv = $('liveWidgetCanvas');
+    if (!cv) return;
+    const isDark = state.appTheme === 'dark';
+    const tot = totalCount(), lim = totalLimit();
+    const ig = state.igCount, igL = state.igLimit, yt = state.ytCount, ytL = state.ytLimit;
+    const ratio = Math.min(1, tot / Math.max(1, lim));
+    const stCol = statusColor(tot, lim, isDark);
+    const ink = isDark ? '#F5F5F7' : '#0B0B0D';
+    const mut = isDark ? '#8E8E96' : '#6E6E77';
+    const bg = isDark ? '#0B0B0D' : '#FFFFFF';
+    const bd = isDark ? '#24242A' : '#E0E0E6';
+    const trk = isDark ? '#222228' : '#E4E4EA';
+    const arc = (tot >= lim || ratio >= 0.7) ? stCol : ink;
+    const stLbl = tot >= lim ? 'Limit hit' : (ratio >= 0.7 ? 'Nearing limit' : 'Within limit');
 
-    $('wBreakdown').textContent = `IG ${state.igCount}/${state.igLimit} · YT ${state.ytCount}/${state.ytLimit}`;
-    $('wCount').textContent = tot;
-    $('wSlash').textContent = `/ ${lim}`;
-    $('wPct').textContent = `${pct}%`;
-    $('wLeft').textContent = igHit && ytHit ? 'Both hit' : igHit ? 'IG hit' : ytHit ? 'YT hit' : `${Math.max(0, lim - tot)} left`;
-    $('wCapBox').textContent = `${state.igLimit} | ${state.ytLimit}`;
+    const dims = widgetSizeMode === 'strip' ? [680, 160] : widgetSizeMode === 'square' ? [380, 380] : [640, 360];
+    cv.width = dims[0]; cv.height = dims[1];
+    cv.style.width = `${dims[0] / 2}px`;
+    const ctx = cv.getContext('2d');
+    const w = dims[0], h = dims[1];
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = bg; roundRect(ctx, 2, 2, w - 4, h - 4, 48); ctx.fill();
+    ctx.strokeStyle = bd; ctx.lineWidth = 3; ctx.stroke();
 
-    const ws = $('wStatus');
-    ws.className = `w-status ${isLimit ? 'limit' : isWarn ? 'warn' : 'safe'}`;
-    ws.textContent = isLimit ? '● Limit' : isWarn ? '● Near' : '● Safe';
-    $('wBarFill').style.width = `${pct}%`;
-    $('wBarFill').style.background = isLimit ? '#ff453a' : isWarn ? '#ffd60a' : '#30d158';
-
-    $('wNotes').textContent = state.notes.length;
-    $('wTime').textContent = `${estMin(tot)}m`;
-    const sum = Math.max(1, state.igCount + state.ytCount);
-    const igP = tot === 0 ? 0 : Math.round((state.igCount / sum) * 100);
-    const ytP = tot === 0 ? 0 : (100 - igP);
-    $('wIgLbl').textContent = `IG Reels · ${state.igCount}/${state.igLimit} (${igP}%)`;
-    $('wYtLbl').textContent = `YT Shorts · ${state.ytCount}/${state.ytLimit} (${ytP}%)`;
-    $('wSplitIg').style.width = `${igP}%`;
-    $('wSplitYt').style.width = `${ytP}%`;
-
-    state.weekHistory[6] = tot;
-    const avg = Math.round(state.weekHistory.reduce((a, b) => a + b, 0) / 7);
-    const maxV = Math.max(lim, ...state.weekHistory, 10);
-    $('wAvg').textContent = `Avg ${avg}/d`;
-    $('wChartBars').innerHTML = state.weekHistory.map((v, i) => {
-      const h = Math.max(v > 0 ? 10 : 3, Math.round((v / maxV) * 100));
-      const cls = i === 6 ? (v >= lim ? 'over' : 'today') : (v >= lim ? 'over' : '');
-      return `<div class="col ${cls}"><div class="rail"><i style="height:${h}%"></i></div><small>${state.dayLabels[i]}</small></div>`;
-    }).join('');
-
-    const wb = $('wBubbleToggle');
-    wb.className = state.bubbleEnabled ? 'active' : '';
-    wb.textContent = state.bubbleEnabled ? '● Bubble ON' : '○ Bubble OFF';
+    if (widgetSizeMode === 'strip') {
+      const cy = h / 2, r = 44, cx = 76;
+      ctx.strokeStyle = trk; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      if (ratio > 0) {
+        ctx.strokeStyle = arc; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.max(0.2, ratio * Math.PI * 2)); ctx.stroke();
+      }
+      ctx.fillStyle = stCol; ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.fill();
+      const tx = 152, avail = w - tx - 44;
+      ctx.textAlign = 'left'; ctx.fillStyle = ink; ctx.font = '700 54px Inter, sans-serif'; ctx.fillText(String(tot), tx, cy - 4);
+      const cw = ctx.measureText(String(tot)).width;
+      ctx.fillStyle = mut; ctx.font = '500 28px Inter, sans-serif'; ctx.fillText(` / ${lim}`, tx + cw, cy - 4);
+      ctx.textAlign = 'right'; ctx.fillStyle = stCol; ctx.font = '700 20px Inter, sans-serif'; ctx.fillText(stLbl, tx + avail, cy - 6);
+      ctx.fillStyle = trk; roundRect(ctx, tx, cy + 16, avail, 10, 5); ctx.fill();
+      if (ratio > 0) { ctx.fillStyle = arc; roundRect(ctx, tx, cy + 16, Math.max(10, avail * ratio), 10, 5); ctx.fill(); }
+    } else {
+      const cx = w / 2, wide = widgetSizeMode === 'wide';
+      const cy = wide ? h / 2 + 2 : h / 2 + 2;
+      const r = wide ? 96 : 112;
+      const sw = wide ? 16 : 18;
+      ctx.textAlign = 'center'; ctx.fillStyle = mut; ctx.font = '700 18px Inter, sans-serif';
+      ctx.fillText('REELNOTE', cx, 42);
+      ctx.strokeStyle = trk; ctx.lineWidth = sw; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      if (ratio > 0) {
+        ctx.strokeStyle = arc; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.max(0.2, ratio * Math.PI * 2)); ctx.stroke();
+      }
+      const pa = -42 * Math.PI / 180;
+      const px = cx + (r + sw * 0.92) * Math.cos(pa), py = cy + (r + sw * 0.92) * Math.sin(pa);
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = stCol; ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ink; ctx.font = `700 ${wide ? 62 : 74}px Inter, sans-serif`; ctx.textBaseline = 'middle';
+      ctx.fillText(String(tot), cx, cy - 12);
+      ctx.fillStyle = mut; ctx.font = `500 ${wide ? 24 : 28}px Inter, sans-serif`;
+      ctx.fillText(`of ${lim}`, cx, cy + (wide ? 32 : 38));
+      ctx.textBaseline = 'alphabetic'; ctx.fillStyle = stCol; ctx.font = '700 19px Inter, sans-serif';
+      ctx.fillText(wide ? `${stLbl}  ·  IG ${ig}/${igL}  ·  YT ${yt}/${ytL}` : stLbl, cx, h - 26);
+    }
   }
 
   function renderReelsBubble() {
@@ -812,12 +833,12 @@
   };
   $('limitKeepBtn').onclick = () => $('limitPopup').classList.add('hidden');
 
-  // Widget Live Controls
-  $('wMinusBtn').onclick = () => { state.igLimit = Math.max(10, state.igLimit - 5); state.ytLimit = Math.max(10, state.ytLimit - 5); renderAll(); };
-  $('wPlusBtn').onclick = () => { state.igLimit = Math.min(500, state.igLimit + 5); state.ytLimit = Math.min(500, state.ytLimit + 5); renderAll(); };
-  $('wSetLimitBtn').onclick = () => { switchTab('settings'); document.getElementById('demo').scrollIntoView({ behavior: 'smooth' }); };
-  $('wBubbleToggle').onclick = () => { state.bubbleEnabled = !state.bubbleEnabled; renderAll(); };
-  document.querySelectorAll('.w-dock [data-goto]').forEach((b) => b.onclick = () => { switchTab(b.dataset.goto); document.getElementById('demo').scrollIntoView({ behavior: 'smooth' }); });
+  // Widget Size Switcher (2x1 Strip | 2x2 Ring | 4x2 Card)
+  document.querySelectorAll('.widget-size-bar [data-wsize]').forEach((b) => b.onclick = () => {
+    widgetSizeMode = b.dataset.wsize;
+    document.querySelectorAll('.widget-size-bar [data-wsize]').forEach((x) => x.classList.toggle('active', x === b));
+    renderWidget();
+  });
 
   // Add Note Modal
   $('mTags').querySelectorAll('button').forEach((b) => b.onclick = () => {
