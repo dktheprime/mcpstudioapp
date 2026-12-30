@@ -558,7 +558,8 @@
   function renderReelsBubble() {
     const c = state.reelPlat === 'Instagram' ? state.igCount : state.ytCount;
     const l = state.reelPlat === 'Instagram' ? state.igLimit : state.ytLimit;
-    drawAdaptiveBubble($('liveBubbleCanvas'), state.bubbleStyle, state.appTheme === 'dark', c, l);
+    // High-contrast inverted bubble theme: App Dark -> Light bubble, App Light -> Dark bubble
+    drawAdaptiveBubble($('liveBubbleCanvas'), state.bubbleStyle, state.appTheme !== 'dark', c, l);
   }
 
   function renderAll() {
@@ -665,9 +666,9 @@
 
   function openBubblePicker() {
     $('bubblePickerModal').classList.remove('hidden');
-    const isDark = state.appTheme === 'dark';
-    drawAdaptiveBubble($('bpRing'), 'MINDFUL_RING', isDark, 24, 60);
-    drawAdaptiveBubble($('bpChrono'), 'CHRONO_DIAL', isDark, 24, 60);
+    const bubbleIsDark = state.appTheme !== 'dark';
+    drawAdaptiveBubble($('bpRing'), 'MINDFUL_RING', bubbleIsDark, 24, 60);
+    drawAdaptiveBubble($('bpChrono'), 'CHRONO_DIAL', bubbleIsDark, 24, 60);
     $('bubblePickerModal').querySelectorAll('.bp-opt').forEach((b) => b.classList.toggle('active', b.dataset.style === state.bubbleStyle));
   }
 
