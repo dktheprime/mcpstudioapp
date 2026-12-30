@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mcpstudioapp — ReelNote Live Demo</title>
+  <meta name="description" content="Try ReelNote live in your browser — 100% offline Android Reels & Shorts counter with 5-second watch timer, adaptive Dark/Light bubbles, Video Notes Vault, and Home Screen Widget. Built by mcpstudioapp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="26" height="26">
+            <rect width="40" height="40" rx="10" fill="#F5F5F7"/>
+            <circle cx="20" cy="20" r="11" fill="none" stroke="#E4E4E7" stroke-width="3"/>
+            <path d="M20 9 A11 11 0 1 1 9.04 20.96" fill="none" stroke="#0B0B0D" stroke-width="3" stroke-linecap="round"/>
+            <rect x="16.4" y="15.4" width="2.4" height="9.2" rx="1.2" fill="#0B0B0D"/>
+            <rect x="21.2" y="15.4" width="2.4" height="9.2" rx="1.2" fill="#0B0B0D"/>
+            <circle cx="28.2" cy="11.8" r="2.8" fill="#30D158"/>
+          </svg>
+        </span>
+        <span class="brand-name">mcpstudioapp</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#widget">Widget</a>
+        <a href="#specs">Tech Specs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="siteThemeBtn" class="icon-btn" type="button" title="Toggle page theme" aria-label="Toggle page theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="cta-pill nav-cta" href="#contact">License App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Interactive Android Demo -->
+    <section class="hero" id="demo">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="dot-emerald"></span>
+          <span>Live Interactive Showcase · ReelNote v1.0</span>
+        </div>
+        <h1>Scroll less.<br />Remember more.</h1>
+        <p class="hero-sub">
+          A refined, 100% offline Android utility crafted by <strong>mcpstudioapp</strong>.
+          Test the actual app flow right here — <strong>5-second dwell counting</strong>,
+          separate Instagram &amp; YouTube limits, <strong>2 adaptive Dark/Light bubbles</strong>,
+          Video Notes Vault, Stats, and a live Home Screen Widget.
+        </p>
+
+        <div class="hero-actions">
+          <button id="launchReelsBtn" class="cta-pill primary" type="button">
+            <span>▶ Test Live Reels Counter</span>
+          </button>
+          <button id="jumpLimitBtn" class="cta-pill secondary" type="button">
+            Simulate Limit Hit
+          </button>
+        </div>
+
+        <div class="quick-controls">
+          <span class="qc-label">Try live states:</span>
+          <button class="qc-chip" data-action="theme">Toggle Dark / Light</button>
+          <button class="qc-chip" data-action="lang">EN / हिंदी</button>
+          <button class="qc-chip" data-action="bubble">Switch Bubble</button>
+          <button class="qc-chip" data-action="reset">Reset Demo</button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>2.25 MB</strong>
+            <span>R8 Release APK</span>
+          </div>
+          <div class="metric-div"></div>
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Offline &amp; Local</span>
+          </div>
+          <div class="metric-div"></div>
+          <div class="metric">
+            <strong>5 sec</strong>
+            <span>Dwell Accuracy</span>
+          </div>
+          <div class="metric-div"></div>
+          <div class="metric">
+            <strong>EN / हिं</strong>
+            <span>Bilingual UI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Android Phone Frame -->
+      <div class="phone-stage">
+        <div class="phone-frame" id="phoneFrame" data-app-theme="dark">
+          <div class="phone-speaker"></div>
+
+          <!-- Android Status Bar -->
+          <div class="android-status">
+            <span id="phoneClock">9:41</span>
+            <div class="status-icons">
+              <span>5G</span>
+              <span class="bat-icon"><i></i></span>
+            </div>
+          </div>
+
+          <!-- Phone App Container -->
+          <div class="phone-app" id="phoneApp">
+            <!-- Sticky App TopBar -->
+            <div class="app-topbar" id="appTopbar">
+              <div class="app-topbar-left">
+                <svg viewBox="0 0 40 40" width="24" height="24" class="app-logo-svg">
+                  <rect width="40" height="40" rx="10" fill="#F5F5F7"/>
+                  <circle cx="20" cy="20" r="11" fill="none" stroke="#E4E4E7" stroke-width="3"/>
+                  <path d="M20 9 A11 11 0 1 1 9.04 20.96" fill="none" stroke="#0B0B0D" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="16.4" y="15.4" width="2.4" height="9.2" rx="1.2" fill="#0B0B0D"/>
+                  <rect x="21.2" y="15.4" width="2.4" height="9.2" rx="1.2" fill="#0B0B0D"/>
+                  <circle cx="28.2" cy="11.8" r="2.8" fill="#30D158"/>
+                </svg>
+                <span class="app-title" id="appTitle">ReelNote</span>
+              </div>
+              <div class="app-topbar-right">
+                <div class="lang-pill" id="phoneLangPill" role="group" aria-label="App language">
+                  <button type="button" data-lang="en" class="active">EN</button>
+                  <button type="button" data-lang="hi">हिंदी</button>
+                </div>
+                <button type="button" class="mini-icon-btn" id="phoneThemeBtn" aria-label="Toggle app theme">
+                  <span id="phoneThemeIcon">☀</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Scrollable Screen Area -->
+            <div class="app-body" id="appBody"></div>
+
+            <!-- Floating Pill Bottom Nav -->
+            <div class="app-bottom-wrap" id="appBottomWrap">
+              <nav class="floating-nav" id="floatingNav" aria-label="ReelNote tabs">
+                <button type="button" class="fnav-btn active" data-tab="home">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 3 3 10.5v9.5a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.5L12 3z"/></svg>
+                  <span class="fnav-lbl" data-i18n="navHome">Home</span>
+                </button>
+                <button type="button" class="fnav-btn" data-tab="vault">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-6-3.5L6 21V4z"/></svg>
+                  <span class="fnav-lbl" data-i18n="navVault">Vault</span>
+                </button>
+                <button type="button" class="fnav-btn" data-tab="stats">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="5" width="4" height="15" rx="1"/><rect x="16" y="9" width="4" height="11" rx="1"/></svg>
+                  <span class="fnav-lbl" data-i18n="navStats">Stats</span>
+                </button>
+                <button type="button" class="fnav-btn" data-tab="settings">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19.14 12.94a7.4 7.4 0 0 0 .05-.94 7.4 7.4 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.1 7.1 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.4 7.4 0 0 0-.05.94 7.4 7.4 0 0 0 .05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.39 1.04.7 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.1 7.1 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+                  <span class="fnav-lbl" data-i18n="navSettings">Settings</span>
+                </button>
+              </nav>
+            </div>
+
+            <!-- Simulated Reels / Shorts Live Mode Overlay -->
+            <div class="reels-sim hidden" id="reelsSim">
+              <div class="reels-top">
+                <div class="plat-switcher">
+                  <button type="button" class="active" data-plat="Instagram">IG Reels</button>
+                  <button type="button" data-plat="YouTube">YT Shorts</button>
+                </div>
+                <button type="button" class="reels-exit" id="exitReelsBtn">Exit</button>
+              </div>
+
+              <div class="reel-card" id="reelCard">
+                <div class="reel-badge" id="reelDwellBadge">
+                  <span class="dwell-ring" id="dwellRing"></span>
+                  <span id="dwellText">Watching 0.0 / 5.0s</span>
+                </div>
+                <div class="reel-meta">
+                  <div class="reel-handle" id="reelHandle">@minimal.desks</div>
+                  <div class="reel-caption" id="reelCaption">Clean dual-monitor OLED desk setup for Android devs</div>
+                </div>
+                <div class="reel-actions-rail">
+                  <button type="button" class="rail-btn" id="nextReelBtn" title="Swipe next Reel/Short">
+                    <span>↓</span>
+                    <small>Next</small>
+                  </button>
+                  <div class="rail-dot"></div>
+                  <div class="rail-dot"></div>
+                </div>
+              </div>
+
+              <!-- Draggable Live Adaptive Floating Bubble -->
+              <button type="button" class="live-bubble" id="liveBubble" aria-label="Tap to Quick Save note" title="Drag or tap to Quick Save">
+                <canvas id="liveBubbleCanvas" width="144" height="144"></canvas>
+              </button>
+
+              <!-- Quick Save Note Popup -->
+              <div class="qs-popup hidden" id="qsPopup">
+                <div class="qs-drag-bar"></div>
+                <div class="qs-head">
+                  <span id="qsTitle">Quick Save · @minimal.desks</span>
+                  <span class="qs-link-badge">Smart link</span>
+                </div>
+                <input type="text" id="qsNoteInput" placeholder="Add a 1-line note..." />
+                <div class="qs-tags" id="qsTags">
+                  <button type="button" data-tag="#idea" class="active">Idea</button>
+                  <button type="button" data-tag="#study">Study</button>
+                  <button type="button" data-tag="#trick">Trick</button>
+                  <button type="button" data-tag="#funny">Funny</button>
+                  <button type="button" data-tag="#later">Later</button>
+                </div>
+                <div class="qs-actions">
+                  <button type="button" class="qs-close" id="qsCloseBtn">Close</button>
+                  <button type="button" class="qs-save" id="qsSaveBtn">Save</button>
+                </div>
+              </div>
+
+              <!-- Limit Reached Popup -->
+              <div class="limit-popup hidden" id="limitPopup">
+                <div class="limit-title" id="limitPopupTitle">Instagram Reels Limit Reached</div>
+                <div class="limit-sub" id="limitPopupSub">60 / 60 · Counting stopped<br />Ready to close?</div>
+                <button type="button" class="limit-close-btn" id="limitCloseAppBtn">Close App</button>
+                <div class="limit-row">
+                  <button type="button" id="limitPlus10Btn">+10 More</button>
+                  <button type="button" id="limitKeepBtn">Keep Open</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Toast inside phone -->
+            <div class="phone-toast hidden" id="phoneToast"></div>
+          </div>
+
+          <!-- Gesture Bar -->
+          <div class="gesture-bar"></div>
+        </div>
+
+        <p class="stage-hint">
+          💡 Tip: Click <strong>▶ Test Live Reels Counter</strong> — stay <strong>5s</strong> to count <strong>+1</strong>, swipe early to cancel, tap the bubble to save a note straight into <strong>Vault</strong>!
+        </p>
+      </div>
+    </section>
+
+    <!-- Live Synced Home Screen Widget Showcase -->
+    <section class="section" id="widget">
+      <div class="section-head">
+        <span class="kicker">HOME SCREEN WIDGET</span>
+        <h2>Adaptive 4×3 Dashboard Widget</h2>
+        <p>Live-synced with the phone demo above — tap <strong>−</strong> or <strong>+</strong> and watch the widget, Home ring, and bubble update together.</p>
+      </div>
+
+      <div class="widget-showcase">
+        <div class="android-widget" id="liveWidget">
+          <div class="w-head">
+            <div class="w-brand">
+              <svg viewBox="0 0 40 40" width="26" height="26">
+                <rect width="40" height="40" rx="10" fill="#F5F5F7"/>
+                <circle cx="20" cy="20" r="11" fill="none" stroke="#E4E4E7" stroke-width="3"/>
+                <path d="M20 9 A11 11 0 1 1 9.04 20.96" fill="none" stroke="#0B0B0D" stroke-width="3" stroke-linecap="round"/>
+                <rect x="16.4" y="15.4" width="2.4" height="9.2" rx="1.2" fill="#0B0B0D"/>
+                <rect x="21.2" y="15.4" width="2.4" height="9.2" rx="1.2" fill="#0B0B0D"/>
+                <circle cx="28.2" cy="11.8" r="2.8" fill="#30D158"/>
+              </svg>
+              <div>
+                <div class="w-title">ReelNote</div>
+                <div class="w-sub" id="wBreakdown">IG 15/60 · YT 9/60</div>
+              </div>
+            </div>
+            <span class="w-status safe" id="wStatus">● Safe</span>
+          </div>
+
+          <div class="w-hero">
+            <div>
+              <span class="w-count" id="wCount">24</span>
+              <span class="w-limit" id="wSlash">/ 120</span>
+            </div>
+            <div class="w-pct-wrap">
+              <strong id="wPct">20%</strong>
+              <span id="wLeft">96 left</span>
+            </div>
+          </div>
+
+          <div class="w-bar"><i id="wBarFill" style="width:20%"></i></div>
+
+          <div class="w-controls">
+            <button type="button" class="w-round" id="wMinusBtn">−</button>
+            <span class="w-cap-box" id="wCapBox">60 | 60</span>
+            <button type="button" class="w-round" id="wPlusBtn">+</button>
+            <span class="w-spacer"></span>
+            <button type="button" class="w-primary" id="wSetLimitBtn">Set Limit</button>
+          </div>
+
+          <div class="w-divider"></div>
+
+          <div class="w-tiles">
+            <div class="w-tile"><strong id="wStreak" class="safe-txt">1 day</strong><span>STREAK</span></div>
+            <div class="w-tile"><strong id="wNotes">2</strong><span>NOTES</span></div>
+            <div class="w-tile"><strong id="wTime">16m</strong><span>EST. TIME</span></div>
+          </div>
+
+          <div class="w-split-wrap">
+            <div class="w-split-lbl">
+              <span id="wIgLbl">IG Reels · 15/60 (63%)</span>
+              <span id="wYtLbl">YT Shorts · 9/60 (37%)</span>
+            </div>
+            <div class="w-split-bar">
+              <i class="ig" id="wSplitIg" style="width:63%"></i>
+              <i class="yt" id="wSplitYt" style="width:37%"></i>
+            </div>
+          </div>
+
+          <div class="w-chart-box">
+            <div class="w-chart-head"><span>7-DAY ACTIVITY</span><span id="wAvg">Avg 18/d</span></div>
+            <div class="w-chart-bars" id="wChartBars"></div>
+          </div>
+
+          <div class="w-dock">
+            <button type="button" data-goto="vault">Vault</button>
+            <button type="button" data-goto="stats">Insights</button>
+            <button type="button" id="wBubbleToggle" class="active">● Bubble ON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="kicker">CAPABILITIES</span>
+        <h2>Built for calm focus &amp; clean monetization</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>5-Second Dwell Counter</h3>
+          <p>Skips accidental fast swipes cleanly. Only counts a Reel or Short after 5 continuous seconds, with thread-safe locking and zero double counts.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Separate IG &amp; YT Limits</h3>
+          <p>Independent daily caps, live progress bars, and per-app Limit Hit alerts with PiP-free Close App flow and +10 More override.</p>
+        </article>
+        <article class="feature-card">
+          <h3>2 Adaptive Dark / Light Bubbles</h3>
+          <p>Handcrafted <strong>Mindful Ring</strong> &amp; <strong>Chrono Dial</strong> Canvas overlays auto-sync with app theme, safe 8dp screen margins, and soft elevation halo.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Offline Video Notes Vault</h3>
+          <p>Handles Android <code>ACTION_SEND</code> intents, auto-classifies YouTube/Instagram/Facebook URLs, supports Quick Save from the bubble, search, favorites, and undo delete.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Insights &amp; Report Card PNG</h3>
+          <p>Monochrome 7-day bar chart, streak tracking, 7D/30D/All local history, and shareable 1080×1350 matte obsidian Daily Report Card PNG.</p>
+        </article>
+        <article class="feature-card">
+          <h3>White-Label Ready</h3>
+          <p>Centralized <code>AppConfig.kt</code>, EN/हिंदी bilingual strings, Start.io 6.x ads strictly gated to <code>BuildConfig.DEBUG</code> test mode, and clean R8 ProGuard rules.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tech Specs -->
+    <section class="section" id="specs">
+      <div class="section-head">
+        <span class="kicker">TECHNICAL SPECS</span>
+        <h2>Production Kotlin &amp; Compose Architecture</h2>
+      </div>
+      <div class="spec-table">
+        <div class="spec-row"><span>Stack</span><strong>Kotlin · Jetpack Compose · Material 3 · Navigation Compose</strong></div>
+        <div class="spec-row"><span>Local Storage</span><strong>Room Database (v2 with migration) + DataStore Preferences</strong></div>
+        <div class="spec-row"><span>SDK Targets</span><strong>minSdk 24 · targetSdk 36 · compileSdk 37 · Java 17</strong></div>
+        <div class="spec-row"><span>Release Output</span><strong>2.25 MB R8-shrunk APK (0 compile &amp; lint errors)</strong></div>
+        <div class="spec-row"><span>Ad Monetization</span><strong>Start.io SDK 6.x (Banner + frequency-capped Interstitial)</strong></div>
+        <div class="spec-row"><span>Privacy Model</span><strong>100% offline processing · Zero accounts · Zero developer server</strong></div>
+      </div>
+    </section>
+
+    <!-- Contact / Licensing -->
+    <section class="section contact-section" id="contact">
+      <div class="contact-card">
+        <div>
+          <span class="kicker">MCPSTUDIOAPP</span>
+          <h2>Ready to license or publish ReelNote?</h2>
+          <p>Get the complete clean Android Studio source code, assets, and white-label setup support directly from <strong>mcpstudioapp</strong>.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="cta-pill primary" href="mailto:mcpstudio.business@gmail.com?subject=ReelNote%20Android%20Source%20Code%20Inquiry">
+            Email mcpstudio.business@gmail.com
+          </a>
+          <button type="button" class="cta-pill secondary" id="copyEmailBtn">Copy Email</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 <strong>mcpstudioapp</strong> · Delhi, India</span>
+      <span>ReelNote v1.0.0 · 100% Offline Android Utility</span>
+    </div>
+  </footer>
+
+  <!-- Add Note Modal (for Vault tab) -->
+  <div class="modal-backdrop hidden" id="addNoteModal">
+    <div class="modal-card">
+      <h3>Add Video Note</h3>
+      <input type="text" id="mUrl" placeholder="Paste Reel / Short link (optional)" />
+      <input type="text" id="mTitle" placeholder="Short title" />
+      <input type="text" id="mNote" placeholder="1-line takeaway..." />
+      <div class="qs-tags" id="mTags">
+        <button type="button" data-tag="#idea" class="active">Idea</button>
+        <button type="button" data-tag="#study">Study</button>
+        <button type="button" data-tag="#trick">Trick</button>
+        <button type="button" data-tag="#funny">Funny</button>
+        <button type="button" data-tag="#later">Later</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="cta-pill secondary" id="mCancelBtn">Cancel</button>
+        <button type="button" class="cta-pill primary" id="mSaveBtn">Save to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bubble Style Picker Modal (inside demo) -->
+  <div class="modal-backdrop hidden" id="bubblePickerModal">
+    <div class="modal-card">
+      <h3>Bubble Style (Auto Dark / Light)</h3>
+      <div class="bp-grid">
+        <button type="button" class="bp-opt" data-style="MINDFUL_RING">
+          <canvas id="bpRing" width="132" height="132"></canvas>
+          <span>Mindful Ring</span>
+        </button>
+        <button type="button" class="bp-opt" data-style="CHRONO_DIAL">
+          <canvas id="bpChrono" width="132" height="132"></canvas>
+          <span>Chrono Dial</span>
+        </button>
+      </div>
+      <p class="bp-note">Automatically switches between Matte Obsidian Dark &amp; Porcelain Light with the app theme.</p>
+      <div class="modal-actions">
+        <button type="button" class="cta-pill primary" id="bpDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
